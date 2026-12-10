@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Okla – Ücretsiz oyna | HMZ Games</title>
+<meta name="description" content="Okla: Okları doğru sırayla çıkar, hiç çarpma. 500 bölümlük ücretsiz bulmaca. HMZ Games.">
+<meta property="og:title" content="Okla – Ücretsiz bulmaca">
+<meta property="og:description" content="Okları doğru sırayla çıkar, hiç çarpma. 500 bölüm, ücretsiz.">
+<meta property="og:image" content="https://hamzacamlica5.github.io/img/okla-shot-1.jpg">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;line-height:1.5;min-height:100vh;
+  background:radial-gradient(110% 55% at 50% 0%,#5654b0 0%,rgba(86,84,176,0) 60%),linear-gradient(180deg,#141a3a 0%,#22285a 55%,#43347a 100%)}
+main{max-width:520px;margin:0 auto;padding:26px 16px 30px;text-align:center}
+.studio{font-weight:800;font-size:12px;letter-spacing:4px;opacity:.8}.studio b{color:#ff4a43}
+.icon{width:92px;height:92px;border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.35);margin-top:18px}
+.logo{display:block;width:min(70%,280px);margin:10px auto 0}
+.tag{font-size:18px;font-weight:800;margin:8px 0 0}
+.facts{font-size:14px;font-weight:800;opacity:.9;margin:4px 0 0}
+.shot{display:block;width:min(62%,250px);margin:22px auto 0;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.cta{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cta img{height:58px;display:block}
+.soon{display:inline-block;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 18px;font-weight:800;font-size:15px}
+.note{font-size:14px;font-weight:700;opacity:.9}.note a{color:#fff}
+.more{margin-top:26px;font-size:14px;font-weight:700}.more a{color:#f2b632}
+footer{margin-top:22px;font-size:12px;opacity:.75}footer a{color:#fff}
+</style>
+</head>
+<body>
+<main>
+  <div class="studio">HM<b>Z</b> GAMES</div>
+  <img class="icon" src="../img/okla-icon-256.png" alt="Okla simgesi">
+  <img class="logo" src="../img/okla-logo.png" alt="Okla">
+  <p class="tag">Okları doğru sırayla çıkar, hiç çarpma.</p>
+  <p class="facts">Ücretsiz · 500 bölüm · Her gün yeni görev</p>
+  <img class="shot" src="../img/okla-shot-1.jpg" alt="Okla oyunundan bir bölüm: renkli oklar ızgarada">
+  <div class="cta" id="cta"></div>
+  <p class="more">HMZ Games'in diğer oyunları: <a href="../oyna/?k=okla-link">Kovala ve fazlası →</a></p>
+  <footer><a href="privacy.html">Gizlilik</a> · <a href="delete-data.html">Verilerini sil</a> · <a href="mailto:hmzgames.destek@gmail.com">hmzgames.destek@gmail.com</a></footer>
+</main>
+<script>
+// Fill in ios (App Store numeric id) when the iPhone version goes live.
+const PLAY = 'com.hmzgames.okla', IOS = null;
+const src = new URLSearchParams(location.search).get('k') || 'link';
+const playUrl = 'https://play.google.com/store/apps/details?id=' + PLAY + '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=smartlink');
+const iosUrl = IOS && 'https://apps.apple.com/app/id' + IOS;
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(ua);
+const play = `<a href="${playUrl}"><img src="../img/badge-play-tr.png" alt="Google Play'den alın"></a>`;
+const ios = iosUrl ? `<a href="${iosUrl}"><img src="../img/badge-appstore-tr.png" alt="App Store'dan indirin"></a>` : '';
+const cta = document.getElementById('cta');
+if (isAndroid) {
+  cta.innerHTML = play + '<div class="note">Google Play açılıyor…</div>';
+  location.replace(playUrl);                       // Android: straight to the store
+} else if (isIOS) {
+  if (iosUrl) { cta.innerHTML = ios; location.replace(iosUrl); }
+  else cta.innerHTML = '<span class="soon">iPhone sürümü çok yakında 📱</span><div class="note">Android cihazın mı var? <a href="' + playUrl + '">Google Play\'den indir</a></div>';
+} else {
+  cta.innerHTML = play + (ios || '<span class="soon">iPhone sürümü çok yakında</span>');
+}
+</script>
+</body>
+</html>
